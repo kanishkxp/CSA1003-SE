@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports: ["5000:5000"]
+    environment:
+      WASTEGRID_DEVICE_KEY: ${WASTEGRID_DEVICE_KEY:-dev-device-key}
+    volumes:
+      - wg-data:/data          # database survives container restarts
+  simulator:
+    build: .
+    command: ["python", "simulator.py", "--server", "http://web:5000", "--key", "${WASTEGRID_DEVICE_KEY:-dev-device-key}"]
+    depends_on: [web]
+volumes:
+  wg-data:
